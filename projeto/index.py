@@ -13,6 +13,8 @@ from templates.abrirminhaagendaui import AbrirMinhaAgendaUI
 from templates.visualizarmeusservicosui import VisualizarMeusServicosUI
 from templates.visualizarminhaagendaui import VisualizarMinhaAgendaUI
 from templates.confirmarservicoui import ConfirmarServicoUI
+from templates.totalizaratendimentosui import TotalizarAtendimentosUI
+from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
 from service import Service
 import streamlit as st
 from dao_sql.database import Database
@@ -34,20 +36,22 @@ class IndexUI:
         if op == "Meus Serviços": VisualizarMeusServicosUI.main()
 
     def menu_profissional():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Abrir Minha Agenda", "Minha Agenda", "Confirmar Serviço"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Abrir Minha Agenda", "Minha Agenda", "Confirmar Serviço", "Totalizar Meus Atendimentos"])
         if op == "Meus Dados": PerfilProfissionalUI.main()
         if op == "Abrir Minha Agenda": AbrirMinhaAgendaUI.main()
         if op == "Minha Agenda": VisualizarMinhaAgendaUI.main()
         if op == "Confirmar Serviço": ConfirmarServicoUI.main()
+        if op == "Totalizar Meus Atendimentos": TotalizarMeusAtendimentosUI.main()
 
     def menu_admin():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes", "Serviços", "Horários", "Profissionais", "Atendimentos"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes", "Serviços", "Horários", "Profissionais", "Atendimentos", "Totalizar Atendimentos"])
         if op == "Meus Dados": PerfilAdminUI.main()
         if op == "Clientes": ManterClienteUI.main()
         if op == "Serviços": ManterServicoUI.main()
         if op == "Horários": ManterHorarioUI.main()
         if op == "Profissionais": ManterProfissionalUI.main()
         if op == "Atendimentos": ManterAtendimentoUI.main()
+        if op == "Totalizar Atendimentos": TotalizarAtendimentosUI.main()
 
     def sair_do_sistema():
         if st.sidebar.button("Sair"):

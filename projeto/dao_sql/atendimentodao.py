@@ -56,3 +56,42 @@ class AtendimentoDAO(DAO):
         sql = "DELETE FROM atendimento WHERE id=?"
         cls.execute(sql, (id,))
         cls.fechar()
+        
+    @classmethod
+    def totalizar_atendimentos(cls):
+            cls.abrir()
+            
+            sql = """
+                SELECT profissional.nome, COUNT(atendimento.id) FROM atendimento 
+                INNER JOIN horario ON atendimento.id_horario = horario.id
+                INNER JOIN profissional ON horario.id_profissional = profissional.id
+                GROUP BY profissional.id, profissional.nome 
+            """
+            
+            cursor = cls.execute(sql)
+            rows = cursor.fetchall()
+            objs = []
+            for nome, total in rows:
+               objs.append((nome, total))
+            cls.fechar()
+            return objs
+    
+    @classmethod
+    def totalizar_meusatendimentos(cls):
+            cls.abrir()
+            
+            sql = """
+                SELECT servico.descricao, COUNT(atendimento.id) FROM atendimento 
+                INNER JOIN horario ON atendimento.id_horario = horario.id
+                INNER JOIN servico ON horario.id_servico = servico.id
+                GROUP BY servico.id, servico.descricao 
+            """
+            
+            cursor = cls.execute(sql)
+            rows = cursor.fetchall()
+            objs = []
+            for descricao, total in rows:
+               objs.append((descricao, total))
+            cls.fechar()
+            return objs
+    

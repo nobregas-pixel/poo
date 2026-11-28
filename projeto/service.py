@@ -157,6 +157,34 @@ class Service:
     @staticmethod
     def atendimento_excluir(id):
         AtendimentoDAO().excluir(id)
+    @staticmethod
+    def atendimento_totalizar(inicio, fim):
+        contagem = {}
+        for a in Service.atendimento_listar():
+            data = a.get_data().date()
+            if inicio <= data <= fim:
+                horario = Service.horario_listar_id(a.get_id_horario())
+                profissional = Service.profissional_listar_id(horario.get_id_profissional())
+                contagem[profissional.get_nome()] = contagem.get(profissional.get_nome(), 0) + 1
+        obj = []
+        for nome, total in contagem.items():
+            obj.append((nome, total))
+        obj.sort(key = lambda item : item[1], reverse = True)
+        return obj
+    @staticmethod
+    def meusatendimento_totalizar(inicio, fim):
+        contagem = {}
+        for a in Service.atendimento_listar():
+            data = a.get_data().date()
+            if inicio <= data <= fim:
+                horario = Service.horario_listar_id(a.get_id_horario())
+                servico = Service.servico_listar_id(horario.get_id_servico())
+                contagem[servico.get_descricao()] = contagem.get(servico.get_descricao(), 0) + 1
+        obj = []
+        for descricao, total in contagem.items():
+            obj.append((descricao, total))
+        obj.sort(key = lambda item : item[1], reverse = True)
+        return obj
 
 
     @staticmethod
