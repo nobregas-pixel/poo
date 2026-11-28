@@ -137,6 +137,19 @@ class Service:
                 r.append(h)
         r.sort (key = lambda h : h.get_data())
         return r
+    @staticmethod
+    def horario_mostrar_agenda_semana(id, data, id_cliente, id_serviço, id_profissional):
+        e = []
+        setedias = timedelta(days = 7)
+        xdias = datetime.now().date() + setedias
+        for h in Service.horario_listar():
+            if h.get_data().date() >= datetime.now().date() and h.get_data().date() <= xdias:
+                e.append(h)
+        e.sort (key = lambda h : h.get_data().date())
+        return e
+    # @staticmethod
+    # def horario_listar_agendados(id, data, id_cliente, id_serviço, id_profissional):
+
        
     @staticmethod
     def atendimento_inserir(data, queixa_principal, historico_saude, avaliacao, prescricao, id_horario):

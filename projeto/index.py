@@ -15,6 +15,8 @@ from templates.visualizarminhaagendaui import VisualizarMinhaAgendaUI
 from templates.confirmarservicoui import ConfirmarServicoUI
 from templates.totalizaratendimentosui import TotalizarAtendimentosUI
 from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
+from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
+from templates.listarservicosagendadosui import ListarServicosAgendadosUI
 from service import Service
 import streamlit as st
 from dao_sql.database import Database
@@ -44,7 +46,7 @@ class IndexUI:
         if op == "Totalizar Meus Atendimentos": TotalizarMeusAtendimentosUI.main()
 
     def menu_admin():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes", "Serviços", "Horários", "Profissionais", "Atendimentos", "Totalizar Atendimentos"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Clientes", "Serviços", "Horários", "Profissionais", "Atendimentos", "Totalizar Atendimentos", "Agenda da Semana", "Listar Agendados"])
         if op == "Meus Dados": PerfilAdminUI.main()
         if op == "Clientes": ManterClienteUI.main()
         if op == "Serviços": ManterServicoUI.main()
@@ -52,6 +54,8 @@ class IndexUI:
         if op == "Profissionais": ManterProfissionalUI.main()
         if op == "Atendimentos": ManterAtendimentoUI.main()
         if op == "Totalizar Atendimentos": TotalizarAtendimentosUI.main()
+        if op == "Agenda da Semana": MostrarAgendaSemanaUI.main()
+        if op == "Listar Agendados": ListarServicosAgendadosUI.main()
 
     def sair_do_sistema():
         if st.sidebar.button("Sair"):
