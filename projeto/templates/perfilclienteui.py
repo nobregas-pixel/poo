@@ -6,7 +6,7 @@ class PerfilClienteUI:
     def main():
         st.header("Meus Dados")
         op = Service.cliente_listar_id(st.session_state["usuario_id"])
-        st.image(f"{op.get_foto()}")
+        st.image(f"imgs/{op.get_foto()}", width=150)
         nome = st.text_input("Informe o novo nome", op.get_nome())
         email = st.text_input("Informe o novo e-mail", op.get_email())
         fone = st.text_input("Informe o novo fone", op.get_fone())
@@ -14,6 +14,7 @@ class PerfilClienteUI:
         senha = st.text_input("Informe a nova senha", op.get_senha(),type="password")
         if st.button("Atualizar"):
             id = op.get_id()
+            foto = foto.name if foto else None
             Service.cliente_atualizar(id, nome, email, fone, senha, foto)
             st.success("Cliente atualizado com sucesso")
             time.sleep(2)
